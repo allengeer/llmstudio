@@ -1,29 +1,29 @@
 #!/usr/bin/env python3
-"""Run regression checks and compile the engine."""
-import subprocess
+"""Run regression checks with visible progress and compile the engine."""
+import compileall
+import faulthandler
+import os
 import sys
+import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'App' / 'Contents' / 'Resources'))
-
-
-def run(command):
-    return subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+RESOURCES = ROOT / "App" / "Contents" / "Resources"
 
 
 def main():
-    tests = run([sys.executable, '-m', 'unittest', 'discover', '-s', str(ROOT / 'tests'), '-v'])
-    print(tests.stdout, end='')
-    compilation = run([sys.executable, '-m', 'compileall', '-q', str(ROOT / 'App' / 'Contents' / 'Resources')])
-    if compilation.stdout:
-        print(compilation.stdout, end='')
-    if compilation.returncode:
-        print(compilation.stdout or 'Python compilation failed.', file=sys.stderr)
-    status = 'passed' if tests.returncode == 0 and compilation.returncode == 0 else 'failed'
-    print(f'Automated checks {status}. These results are not added to the feature benchmark report.')
-    return 0 if status == 'passed' else 1
+    os.chdir(ROOT)
+    sys.path.insert(0, str(RESOURCES))
+    tests = unittest.defaultTestLoader.discover(str(ROOT / "tests"))
+    if os.environ.get("CI"):
+        faulthandler.dump_traceback_later(120, repeat=True)
+    try:
+        result = unittest.TextTestRunner(verbosity=2).run(tests)
+    finally:
+        faulthandler.cancel_dump_traceback_later()
+    compiled = compileall.compile_dir(RESOURCES, quiet=1)
+    return 0 if result.wasSuccessful() and compiled else 1
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())
