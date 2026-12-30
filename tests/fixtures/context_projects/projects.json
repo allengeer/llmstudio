@@ -1,0 +1,152 @@
+[
+  {
+    "mode": "chat",
+    "id": "civic-access",
+    "name": "Civic Access",
+    "domain": "Local government services",
+    "backend": false,
+    "local_ui_port": 5173,
+    "local_api_port": null,
+    "primary_context": "Map and policy context with conflicting draft labels to resolve."
+  },
+  {
+    "mode": "chat",
+    "id": "museum-wayfinding",
+    "name": "Museum Wayfinding",
+    "domain": "Museum visitor experience",
+    "backend": false,
+    "local_ui_port": 5174,
+    "local_api_port": null,
+    "primary_context": "Floor plan, exhibit catalog, accessibility notes, and visitor comments."
+  },
+  {
+    "mode": "chat",
+    "id": "garden-coop",
+    "name": "Garden Co-op",
+    "domain": "Community gardening",
+    "backend": false,
+    "local_ui_port": 5175,
+    "local_api_port": null,
+    "primary_context": "CSV schedule, budget, photo captions, and meeting notes."
+  },
+  {
+    "mode": "chat",
+    "id": "carepath-intake",
+    "name": "CarePath Intake",
+    "domain": "Non-clinical appointment intake",
+    "backend": false,
+    "local_ui_port": 5176,
+    "local_api_port": null,
+    "primary_context": "Policy docs, state flow, mock screen capture SVG, and anonymized feedback."
+  },
+  {
+    "mode": "chat",
+    "id": "maker-library",
+    "name": "Maker Library",
+    "domain": "Public makerspace",
+    "backend": false,
+    "local_ui_port": 5177,
+    "local_api_port": null,
+    "primary_context": "Equipment handbook, booking export, safety notes, and diagrams."
+  },
+  {
+    "mode": "code",
+    "id": "seed-catalog",
+    "name": "Seed Catalog",
+    "domain": "React catalog UI",
+    "backend": false,
+    "local_ui_port": 5178,
+    "local_api_port": null,
+    "primary_context": "Starter React list with an intentionally documented filter edge case."
+  },
+  {
+    "mode": "code",
+    "id": "trailcart",
+    "name": "TrailCart",
+    "domain": "React commerce UI + API",
+    "backend": true,
+    "local_ui_port": 5179,
+    "local_api_port": 8107,
+    "primary_context": "React frontend and a small local inventory API."
+  },
+  {
+    "mode": "code",
+    "id": "clinic-scheduler",
+    "name": "Clinic Scheduler",
+    "domain": "React scheduling UI + API",
+    "backend": true,
+    "local_ui_port": 5180,
+    "local_api_port": 8108,
+    "primary_context": "React frontend and deterministic appointment API."
+  },
+  {
+    "mode": "code",
+    "id": "roster-board",
+    "name": "Roster Board",
+    "domain": "React volunteer dashboard",
+    "backend": false,
+    "local_ui_port": 5181,
+    "local_api_port": null,
+    "primary_context": "React table and synthetic volunteer fixtures."
+  },
+  {
+    "mode": "code",
+    "id": "kiosk-display",
+    "name": "Gallery Kiosk",
+    "domain": "React exhibit kiosk",
+    "backend": false,
+    "local_ui_port": 5182,
+    "local_api_port": null,
+    "primary_context": "React kiosk, design tokens, and an offline content pack."
+  },
+  {
+    "mode": "agent",
+    "id": "pantry-planner",
+    "name": "Pantry Planner",
+    "domain": "Local full-stack inventory",
+    "backend": true,
+    "local_ui_port": 5183,
+    "local_api_port": 8111,
+    "primary_context": "Multi-step local agent tasks across UI, docs, data, and API."
+  },
+  {
+    "mode": "agent",
+    "id": "solar-monitor",
+    "name": "Solar Monitor",
+    "domain": "Local full-stack dashboard",
+    "backend": true,
+    "local_ui_port": 5184,
+    "local_api_port": 8112,
+    "primary_context": "Synthetic readings, chart brief, API, and operational runbook."
+  },
+  {
+    "mode": "agent",
+    "id": "event-checkin",
+    "name": "Event Check-in",
+    "domain": "Local full-stack registration",
+    "backend": true,
+    "local_ui_port": 5185,
+    "local_api_port": 8113,
+    "primary_context": "React app plus API and release checklist."
+  },
+  {
+    "mode": "agent",
+    "id": "repair-cafe",
+    "name": "Repair Caf\u00e9 Desk",
+    "domain": "Local full-stack service queue",
+    "backend": true,
+    "local_ui_port": 5186,
+    "local_api_port": 8114,
+    "primary_context": "Queue workflow, privacy notes, API, and seeded records."
+  },
+  {
+    "mode": "agent",
+    "id": "field-notes",
+    "name": "Field Notes",
+    "domain": "Local full-stack research tool",
+    "backend": true,
+    "local_ui_port": 5187,
+    "local_api_port": 8115,
+    "primary_context": "Offline-minded React UI, API, data dictionary, and export task."
+  }
+]

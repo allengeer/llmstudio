@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+user=$(stat -f %Su /dev/console)
+case "$user" in root|loginwindow|_mbsetupuser|"") exit 0;; esac
+/bin/launchctl asuser "$(id -u "$user")" /usr/bin/sudo -H -u "$user" -- /usr/bin/open "/Applications/LLM Studio Setup.app" || echo "Open LLM Studio Setup from Applications."

@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {filterItems,statusCounts} from '../src/logic.js';import {seedItems} from '../src/data.js';
+test('search and category filters compose',()=>{const item=seedItems[0];const query=item.name.split(' ')[0];assert.deepEqual(filterItems(seedItems,query,item.category).map(x=>x.id),[item.id]);assert.equal(filterItems(seedItems,'no-such-fixture-record').length,0)});
+test('status counts match synthetic fixtures',()=>{const counts=statusCounts(seedItems);for(const status of new Set(seedItems.map(x=>x.status)))assert.equal(counts[status],seedItems.filter(x=>x.status===status).length)});

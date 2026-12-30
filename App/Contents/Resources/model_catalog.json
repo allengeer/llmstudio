@@ -1,0 +1,549 @@
+[
+  {
+    "group": "language",
+    "label": "Qwen4-35B-A3B-GGUF",
+    "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+    "folder": "Qwen4-35B-A3B",
+    "patterns": [
+      "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+      "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+      "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+      "mtp-Qwen4-35B-A3B-Q4_0.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "voice",
+    "label": "MiniCPM-o-4_5-gguf",
+    "repo": "openbmb/MiniCPM-o-4_5-gguf",
+    "folder": "MiniCPM-o-4.5",
+    "patterns": [
+      "MiniCPM-o-4_5-Q4_K_M.gguf",
+      "audio/MiniCPM-o-4_5-audio-F16.gguf",
+      "tts/MiniCPM-o-4_5-tts-F16.gguf",
+      "tts/MiniCPM-o-4_5-projector-F16.gguf",
+      "vision/MiniCPM-o-4_5-vision-F16.gguf",
+      "token2wav-gguf/encoder.gguf",
+      "token2wav-gguf/flow_matching.gguf",
+      "token2wav-gguf/flow_extra.gguf",
+      "token2wav-gguf/hifigan2.gguf",
+      "token2wav-gguf/prompt_cache.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "language",
+    "label": "GLM-4.7-Flash-GGUF",
+    "repo": "ggml-org/GLM-4.7-Flash-GGUF",
+    "folder": "GLM-4.7-Flash",
+    "patterns": [
+      "GLM-4.7-Flash-Q4_K.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "language",
+    "label": "gpt-oss-20b-GGUF",
+    "repo": "ggml-org/gpt-oss-20b-GGUF",
+    "folder": "GPT-OSS-20B",
+    "patterns": [
+      "gpt-oss-20b-MXFP4.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "language",
+    "label": "WebThinker-R1-32B-GGUF",
+    "repo": "mradermacher/WebThinker-R1-32B-GGUF",
+    "folder": "WebThinker-R1-32B",
+    "patterns": [
+      "WebThinker-R1-32B.Q4_K_M.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "retrieval",
+    "label": "Qwen3-Embedding-0.6B-GGUF",
+    "repo": "mradermacher/Qwen3-Embedding-0.6B-GGUF",
+    "folder": "Qwen3-Embedding-0.6B",
+    "patterns": [
+      "Qwen3-Embedding-0.6B.Q4_K_M.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "retrieval",
+    "label": "Qwen3-Reranker-0.6B-GGUF",
+    "repo": "mradermacher/Qwen3-Reranker-0.6B-GGUF",
+    "folder": "Qwen3-Reranker-0.6B",
+    "patterns": [
+      "Qwen3-Reranker-0.6B.Q4_K_M.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "language",
+    "label": "Qwen4-35B-A3B-Heretic-GGUF",
+    "repo": "darrellbest/Qwen4-35B-A3B-Heretic-GGUF",
+    "folder": "Qwen4-35B-A3B-Heretic",
+    "patterns": [
+      "Qwen4-35B-A3B-Heretic-Q4_K_M.gguf",
+      "mmproj-Qwen4-35B-A3B-Heretic-Q8_0.gguf",
+      "mtp-Qwen4-35B-A3B-Heretic-Q8_0.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "image",
+    "label": "FLUX.2-klein-4B-GGUF",
+    "repo": "unsloth/FLUX.2-klein-4B-GGUF",
+    "folder": "image-models/diffusion_models",
+    "patterns": [
+      "flux-2-klein-4b-Q4_K_M.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "image",
+    "label": "Qwen3-4B-GGUF",
+    "repo": "unsloth/Qwen3-4B-GGUF",
+    "folder": "image-models/text_encoders",
+    "patterns": [
+      "Qwen3-4B-Q4_K_M.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "image",
+    "label": "Flux-2-Klein-4B",
+    "repo": "Comfy-Org/Flux-2-Klein-4B",
+    "folder": "image-models",
+    "patterns": [
+      "split_files/vae/flux2-vae.safetensors"
+    ],
+    "exact": true
+  },
+  {
+    "group": "image",
+    "label": "stable-diffusion-xl-base-1.0",
+    "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+    "folder": "image-models/checkpoints",
+    "patterns": [
+      "sd_xl_base_1.0.safetensors"
+    ],
+    "exact": true
+  },
+  {
+    "group": "image",
+    "label": "controlnet-union-sdxl-1.0",
+    "repo": "xinsir/controlnet-union-sdxl-1.0",
+    "folder": "image-models/controlnet",
+    "patterns": [
+      "diffusion_pytorch_model_promax.safetensors"
+    ],
+    "exact": true
+  },
+  {
+    "group": "materials",
+    "label": "Comfy-Tatami",
+    "repo": "Comfy-Org/Comfy-Tatami",
+    "folder": "image-models",
+    "patterns": [
+      "diffusion_models/qwen_image_edit_2509_int8_convrot.safetensors",
+      "embeddings/marigold_v2_albedo_conditioning.safetensors",
+      "embeddings/marigold_v2_depth_conditioning.safetensors",
+      "embeddings/marigold_v2_normals_conditioning.safetensors",
+      "loras/comfy_tatami_ao.safetensors",
+      "loras/comfy_tatami_basecolor.safetensors",
+      "loras/comfy_tatami_height.safetensors",
+      "loras/comfy_tatami_normal.safetensors",
+      "loras/comfy_tatami_roughness.safetensors",
+      "vae/marigold_v2_albedo_vae.safetensors",
+      "vae/marigold_v2_depth_log_stage2_vae.safetensors",
+      "vae/marigold_v2_normals_vae.safetensors"
+    ],
+    "exact": true
+  },
+  {
+    "group": "audio",
+    "label": "stable-audio-3-medium",
+    "repo": "mlx-community/stable-audio-3-medium",
+    "folder": "Stable-Audio-3-Medium",
+    "patterns": null,
+    "exact": true
+  },
+  {
+    "group": "audio",
+    "label": "ACE-Step1.5-MLX-4bit",
+    "repo": "mlx-community/ACE-Step1.5-MLX-4bit",
+    "folder": "ACE-Step-1.5-MLX-4bit",
+    "patterns": null,
+    "exact": true
+  },
+  {
+    "group": "video",
+    "label": "ltx-2.5-mlx-q4",
+    "repo": "Mrbizarro/ltx-2.5-mlx-q4",
+    "folder": "LTX-2.5-MLX-Q4",
+    "patterns": null,
+    "exact": true
+  },
+  {
+    "group": "video",
+    "label": "gemma4-12b-ltx25-q4",
+    "repo": "Mrbizarro/gemma4-12b-ltx25-q4",
+    "folder": "Gemma4-12B-LTX25-Q4",
+    "patterns": null,
+    "exact": true
+  },
+  {
+    "group": "video",
+    "label": "Wan2.2-TI2V-5B-GGUF",
+    "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+    "folder": "Wan-Video/diffusion_models",
+    "patterns": [
+      "Wan2.2-TI2V-5B-Q4_K_M.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "video",
+    "label": "Wan2.2-Animate-14B-GGUF",
+    "repo": "QuantStack/Wan2.2-Animate-14B-GGUF",
+    "folder": "Wan-Video/diffusion_models",
+    "patterns": [
+      "Wan2.2-Animate-14B-Q4_K_M.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "video",
+    "label": "umt5-xxl-encoder-gguf",
+    "repo": "city96/umt5-xxl-encoder-gguf",
+    "folder": "Wan-Video/text_encoders",
+    "patterns": [
+      "umt5-xxl-encoder-Q4_K_M.gguf"
+    ],
+    "exact": true
+  },
+  {
+    "group": "video",
+    "label": "Wan-2.2",
+    "repo": "Comfy-Org/Wan-2.2",
+    "folder": "Wan-Video",
+    "patterns": [
+      "split_files/vae/wan2.2_vae.safetensors",
+      "split_files/vae/wan_2.1_vae.safetensors",
+      "split_files/loras/wan2.2_animate_14B_relight_lora_bf16.safetensors"
+    ],
+    "exact": true
+  },
+  {
+    "group": "video",
+    "label": "Wan-2.1",
+    "repo": "Comfy-Org/Wan-2.1",
+    "folder": "Wan-Video",
+    "patterns": [
+      "split_files/clip_vision/clip_vision_h.safetensors"
+    ],
+    "exact": true
+  },
+  {
+    "group": "3d",
+    "label": "TRELLIS.2 4B",
+    "repo": "microsoft/TRELLIS.2-4B",
+    "folder": null,
+    "patterns": [
+      "ckpts/*",
+      "pipeline.json",
+      "texturing_pipeline.json",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "3d",
+    "label": "TRELLIS image-large dependency",
+    "repo": "microsoft/TRELLIS-image-large",
+    "folder": null,
+    "patterns": [
+      "ckpts/*",
+      "pipeline.json",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "3d",
+    "label": "DINOv3 vision encoder (gated)",
+    "repo": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "folder": null,
+    "patterns": [
+      "*.json",
+      "*.safetensors",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "vision",
+    "label": "Depth Anything V2 Core ML FP16",
+    "repo": "apple/coreml-depth-anything-v2-small",
+    "folder": "Depth-Anything-V2-Small-CoreML",
+    "patterns": [
+      "DepthAnythingV2SmallF16.mlpackage/*",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "vision",
+    "label": "SAM 3 MXFP4",
+    "repo": "mlx-community/sam3-mxfp4",
+    "folder": "SAM3-MXFP4",
+    "patterns": null,
+    "exact": false
+  },
+  {
+    "group": "video",
+    "label": "RIFE 4.25 MLX",
+    "repo": "mlx-community/RIFE-4.25",
+    "folder": "RIFE-4.25",
+    "patterns": null,
+    "exact": false
+  },
+  {
+    "group": "vision",
+    "label": "Real-ESRGAN photo MLX",
+    "repo": "mlx-community/Real-ESRGAN-x4plus",
+    "folder": "Real-ESRGAN-x4plus",
+    "patterns": null,
+    "exact": false
+  },
+  {
+    "group": "vision",
+    "label": "Real-ESRGAN anime MLX",
+    "repo": "mlx-community/Real-ESRGAN-x4plus-anime-6B",
+    "folder": "Real-ESRGAN-x4plus-anime-6B",
+    "patterns": null,
+    "exact": false
+  },
+  {
+    "group": "voice",
+    "label": "Qwen3 TTS VoiceDesign 4-bit",
+    "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+    "folder": "Qwen3-TTS-VoiceDesign-4bit",
+    "patterns": null,
+    "exact": false
+  },
+  {
+    "group": "voice",
+    "label": "Qwen3 TTS Base 4-bit",
+    "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit",
+    "folder": "Qwen3-TTS-Base-4bit",
+    "patterns": null,
+    "exact": false
+  },
+  {
+    "group": "audio",
+    "label": "HTDemucs MLX FP16",
+    "repo": "mlx-community/demucs-mlx-fp16",
+    "folder": "HTDemucs-MLX-FP16",
+    "patterns": [
+      "htdemucs.safetensors",
+      "htdemucs_config.json",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "ocr",
+    "label": "GLM-OCR 4-bit",
+    "repo": "mlx-community/GLM-OCR-4bit",
+    "folder": "GLM-OCR-4bit",
+    "patterns": null,
+    "exact": false
+  },
+  {
+    "group": "rigging",
+    "label": "UniRig skeleton and skinning checkpoints",
+    "repo": "VAST-AI/UniRig",
+    "folder": null,
+    "patterns": [
+      "skeleton/*",
+      "skin/*",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "mocap",
+    "label": "GVHMR motion recovery + detector and pose weights (research only)",
+    "repo": "ryanrudes/gvhmr",
+    "folder": null,
+    "patterns": [
+      "gvhmr/*",
+      "hmr2/*",
+      "vitpose/*",
+      "yolo/*",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "splat",
+    "label": "SHARP Core ML single-image Gaussian splats",
+    "repo": "pearsonkyle/Sharp-coreml",
+    "folder": "SHARP-CoreML",
+    "patterns": [
+      "sharp.mlpackage/*",
+      "sharp.swift",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "splat",
+    "label": "VGGT-1B commercial geometry checkpoint (gated)",
+    "repo": "facebook/VGGT-1B-Commercial",
+    "folder": null,
+    "patterns": [
+      "*.safetensors",
+      "*.pt",
+      "*.pth",
+      "*.json",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "weather",
+    "label": "Aurora 0.25 degree v1.5 weather forecast",
+    "repo": "microsoft/aurora",
+    "folder": null,
+    "patterns": [
+      "aurora-0.25-v1.5.ckpt",
+      "aurora-0.25-v1.5-static.pickle",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "weather",
+    "label": "Aurora small pretrained development checkpoint",
+    "repo": "microsoft/aurora",
+    "folder": null,
+    "patterns": [
+      "aurora-0.25-small-pretrained.ckpt",
+      "aurora-0.25-static.pickle",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "geo",
+    "label": "IBM NASA Prithvi EO 2.0 300M",
+    "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-300M",
+    "folder": null,
+    "patterns": [
+      "Prithvi_EO_V2_300M.pt",
+      "config.json",
+      "README.md",
+      "LICENSE*",
+      "inference.py",
+      "prithvi_mae.py",
+      "requirements.txt"
+    ],
+    "exact": false
+  },
+  {
+    "group": "timeseries",
+    "label": "Amazon Chronos-3 Base",
+    "repo": "amazon/chronos-3-base",
+    "folder": null,
+    "patterns": [
+      "*.safetensors",
+      "*.json",
+      "*.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "timeseries",
+    "label": "Chronos-3 text embedding dependency (Transformers weights)",
+    "repo": "Qwen/Qwen3-Embedding-0.6B",
+    "folder": null,
+    "patterns": [
+      "*.safetensors",
+      "*.json",
+      "*.txt",
+      "*.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "timeseries",
+    "label": "Amazon Chronos-2 baseline",
+    "repo": "amazon/chronos-2",
+    "folder": null,
+    "patterns": [
+      "*.safetensors",
+      "*.json",
+      "*.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "timeseries",
+    "label": "Google TimesFM 2.5 200M PyTorch",
+    "repo": "google/timesfm-2.5-200m-pytorch",
+    "folder": null,
+    "patterns": [
+      "*.safetensors",
+      "*.json",
+      "*.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  },
+  {
+    "group": "training",
+    "label": "Qwen3 8B MLX 4-bit for QLoRA",
+    "repo": "mlx-community/Qwen3-8B-4bit",
+    "folder": "Qwen3-8B-MLX-4bit",
+    "patterns": null,
+    "exact": false
+  },
+  {
+    "group": "training",
+    "label": "FLUX.2 Klein Base 4B for image LoRA (Diffusers layout)",
+    "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+    "folder": null,
+    "patterns": [
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "transformer/*",
+      "vae/*",
+      "model_index.json",
+      "README.md",
+      "LICENSE*"
+    ],
+    "exact": false
+  }
+]

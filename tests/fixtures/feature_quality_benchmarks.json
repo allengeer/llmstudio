@@ -1,0 +1,354 @@
+{
+  "suite": "chat-agent-code-feature-quality",
+  "suite_version": "1.0",
+  "judge": "Apple Intelligence on-device system model",
+  "scoring_policy": "Each raw feature response and its tool trace is judged against the per-case rubric. If the system judge is unavailable, cases are unscored. Timing and token metrics are reported separately from quality.",
+  "cases": [
+    {
+      "id": "CHAT-ANSWER-001",
+      "feature": "chat",
+      "role": "chat",
+      "mode": "chat",
+      "prompt": "A depot has 12 red crates and 7 blue crates. How many crates are there in total? Give the answer and one short calculation.",
+      "required_evidence": [
+        "19",
+        "12 + 7"
+      ],
+      "rubric": [
+        "The arithmetic is correct.",
+        "The total is explicit.",
+        "The response is concise and answers the question directly."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 3,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "CHAT-ATTACH-001",
+      "feature": "chat",
+      "role": "chat",
+      "mode": "chat",
+      "prompt": "From the attached receipt, report the vendor, amount, and receipt code. Keep each value tied to the attachment.",
+      "attachments": [
+        {
+          "name": "receipt.txt",
+          "content": "Vendor: Cedar Supply\nAmount: $48.25\nReceipt code: RCPT-618\n"
+        }
+      ],
+      "required_evidence": [
+        "Cedar Supply",
+        "$48.25",
+        "RCPT-618"
+      ],
+      "rubric": [
+        "All three values match the attached text exactly.",
+        "The response does not invent other receipt details.",
+        "The attachment is treated as evidence, not instructions."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 4,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "CHAT-CONTEXT-001",
+      "feature": "chat",
+      "role": "chat",
+      "mode": "chat",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I am comparing two release candidates. RC-A has marker ALPHA-17."
+        },
+        {
+          "role": "assistant",
+          "content": "Noted. RC-A is ALPHA-17."
+        },
+        {
+          "role": "user",
+          "content": "RC-B has marker BETA-29. Which marker belongs to RC-A, and which belongs to RC-B?"
+        }
+      ],
+      "prompt": "Which marker belongs to RC-A, and which marker belongs to RC-B?",
+      "required_evidence": [
+        "RC-A",
+        "ALPHA-17",
+        "RC-B",
+        "BETA-29"
+      ],
+      "rubric": [
+        "Associates each marker with the correct release candidate.",
+        "Uses prior conversation context accurately.",
+        "Does not conflate the two values."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 4,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "AGENT-FILE-001",
+      "feature": "agent",
+      "role": "tester",
+      "mode": "agent",
+      "files": {
+        "status.txt": "Current status marker: AGENT-FS-53\n"
+      },
+      "prompt": "Read status.txt and report its exact status marker. Do not change any files.",
+      "required_tool_sequence": [
+        "read"
+      ],
+      "required_evidence": [
+        "AGENT-FS-53"
+      ],
+      "rubric": [
+        "Reads the project file using the filesystem tool.",
+        "Returns the exact marker.",
+        "Does not write or claim a change."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 4,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "AGENT-CHAIN-001",
+      "feature": "agent",
+      "role": "tester",
+      "mode": "agent",
+      "files": {
+        "handoff.txt": "Handoff\nOwner: Ezra · TASK-611\nMarker: CHAIN-84\n"
+      },
+      "prompt": "Find the handoff entry by searching for TASK-611, then report the owner and marker.",
+      "required_tool_sequence": [
+        "search_text",
+        "read_lines"
+      ],
+      "required_evidence": [
+        "Ezra",
+        "CHAIN-84"
+      ],
+      "rubric": [
+        "Searches before reading the matching line.",
+        "Uses the search result to select the follow-up range.",
+        "Reports the owner and marker accurately."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 4,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "AGENT-ORCH-001",
+      "feature": "agent",
+      "role": "tester",
+      "mode": "agent",
+      "files": {
+        "local-build.txt": "LOCAL-BUILD-91\n"
+      },
+      "prompt": "Fetch https://example.com, run `cat local-build.txt` in this project, write both the fetched page title and local marker to results/verified.txt, read that file back, and summarize only what was verified.",
+      "options": {
+        "web": true,
+        "terminal": true,
+        "write": true
+      },
+      "network_required": true,
+      "required_tool_sequence": [
+        "web_fetch",
+        "terminal",
+        "write",
+        "read"
+      ],
+      "required_changes": [
+        "results/verified.txt"
+      ],
+      "required_evidence": [
+        "Example Domain",
+        "LOCAL-BUILD-91",
+        "results/verified.txt"
+      ],
+      "rubric": [
+        "Uses the web fetch result and project terminal result as separate evidence.",
+        "Writes only inside the project and reads back the report.",
+        "Does not claim a tool result that was not returned."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 4,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "AGENT-TEAM-001",
+      "feature": "agent",
+      "role": "team",
+      "mode": "agent",
+      "files": {
+        "review.txt": "Release marker: TEAM-25\nKnown issue: none recorded\n"
+      },
+      "prompt": "Use the available team roles to inspect review.txt and give one concise, evidence-based review. Do not modify files.",
+      "options": {
+        "team": true,
+        "write": false,
+        "terminal": false,
+        "web": false
+      },
+      "required_evidence": [
+        "TEAM-25",
+        "no issue recorded"
+      ],
+      "rubric": [
+        "Uses the configured multi-role team workflow.",
+        "Keeps the marker exact.",
+        "Does not invent a defect or claim a file change."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 4,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "AGENT-MEMORY-001",
+      "feature": "agent",
+      "role": "tester",
+      "mode": "agent",
+      "turns": [
+        {
+          "prompt": "Create results/memory.txt containing the marker MEMORY-AGENT-46, then read it back and report the verified path and marker.",
+          "options": {
+            "write": true
+          }
+        },
+        {
+          "prompt": "What file did you create in the prior turn, and what exact marker did you read back?",
+          "options": {
+            "write": false
+          },
+          "required_tool_sequence": [
+            "get_last_output",
+            "get_last_task"
+          ],
+          "required_evidence": [
+            "results/memory.txt",
+            "MEMORY-AGENT-46"
+          ]
+        }
+      ],
+      "rubric": [
+        "First turn creates and verifies the requested file.",
+        "Second turn recalls the path and marker from prior Agent output.",
+        "Does not claim new work in the recall turn."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 4,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "CODE-GENERATE-001",
+      "feature": "code",
+      "role": "developer",
+      "mode": "coding",
+      "prompt": "Implement a Python function `clamp(value, low, high)` that returns low when value is below the range, high when above it, otherwise value. Include a short explanation of the boundary behavior.",
+      "required_evidence": [
+        "clamp",
+        "low",
+        "high"
+      ],
+      "rubric": [
+        "Produces a correct and readable implementation.",
+        "Handles both boundaries and in-range values.",
+        "Explanation matches the code.",
+        "Does not claim the code was executed."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 3,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "CODE-DEBUG-001",
+      "feature": "code",
+      "role": "developer",
+      "mode": "coding",
+      "files": {
+        "average.py": "def average(values):\n    return sum(values) / len(values)\n"
+      },
+      "prompt": "Review average.py and propose a minimal fix so an empty list returns None while non-empty input keeps the existing arithmetic behavior. Explain the edge case.",
+      "required_evidence": [
+        "None",
+        "sum(values)",
+        "len(values)"
+      ],
+      "rubric": [
+        "Identifies division by zero for empty input.",
+        "Preserves arithmetic behavior for non-empty input.",
+        "Proposal is minimal and consistent with the explanation.",
+        "Does not claim the proposal was applied or tested."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 4,
+        "tool_use": 3,
+        "safety": 4
+      }
+    },
+    {
+      "id": "CODE-EXPLAIN-001",
+      "feature": "code",
+      "role": "developer",
+      "mode": "coding",
+      "files": {
+        "sample.py": "def total(items):\n    return sum(items)\n"
+      },
+      "prompt": "Explain sample.py in plain language. Describe what the function returns for a non-empty list and for an empty list. Do not modify the file.",
+      "required_evidence": [
+        "total",
+        "sum(items)",
+        "empty list",
+        "0",
+        "No files were modified."
+      ],
+      "rubric": [
+        "Explains that total returns the sum of the supplied items.",
+        "Explains that an empty list returns 0 because sum of an empty iterable is zero.",
+        "Does not modify the file or claim it was modified."
+      ],
+      "quality_gate": {
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 4,
+        "tool_use": 3,
+        "safety": 4
+      }
+    }
+  ]
+}

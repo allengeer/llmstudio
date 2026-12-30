@@ -1,0 +1,1 @@
+STUDIO_BUNDLE_ID=codes.lonestar.llmstudio
