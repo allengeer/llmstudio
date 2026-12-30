@@ -2,6 +2,7 @@
 import argparse, atexit, difflib, hashlib, json, mimetypes, os, re, secrets, shutil, signal, socket, subprocess, sys, threading, time, urllib.request, urllib.error
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 from urllib.parse import urlparse
 from intelligence import apple, hardware, gguf_meta, role_model
 from file_pages import read_page, replace_page
@@ -1050,10 +1051,18 @@ class Handler(BaseHTTPRequestHandler):
             global last_used
             last_used=time.monotonic();busy.release()
 
+class StudioHTTPServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # The local API advertises its numeric loopback address. Avoid a reverse
+        # DNS lookup on startup, especially on offline Macs and CI runners.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--port',type=int,default=0); parser.add_argument('--no-browser',action='store_true'); args=parser.parse_args()
     threading.Thread(target=idle_worker,daemon=True).start()
-    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler); url=f'http://127.0.0.1:{server.server_port}/#{TOKEN}'; print(url,flush=True)
+    server=StudioHTTPServer(('127.0.0.1',args.port),Handler); url=f'http://127.0.0.1:{server.server_port}/#{TOKEN}'; print(url,flush=True)
     def shutdown(*_): threading.Thread(target=server.shutdown,daemon=True).start()
     signal.signal(signal.SIGTERM,shutdown); signal.signal(signal.SIGINT,shutdown)
     try: server.serve_forever()

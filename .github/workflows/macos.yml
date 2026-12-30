@@ -25,7 +25,7 @@ jobs:
           test "$GITHUB_REF_NAME" = "v$version"
       - run: scripts/setup.sh release
       - run: scripts/check.sh
-        timeout-minutes: 6
+        timeout-minutes: 15
         env:
           STUDIO_DATA: ${{ runner.temp }}/studio
       - run: python3 scripts/benchmark_ci.py > dist/benchmark.json

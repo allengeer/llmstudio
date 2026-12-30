@@ -122,3 +122,12 @@ class GPUPipelineClientTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LoopbackStartupTests(unittest.TestCase):
+    def test_startup_does_not_require_reverse_dns(self):
+        from unittest.mock import patch
+        with patch("socket.getfqdn", side_effect=AssertionError("Unexpected DNS lookup")):
+            with studio.StudioHTTPServer(("127.0.0.1", 0), studio.Handler) as server:
+                self.assertEqual(server.server_name, "127.0.0.1")
+                self.assertGreater(server.server_port, 0)
