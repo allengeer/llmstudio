@@ -1,0 +1,75 @@
+{
+  "suite": "agent-tool-orchestration-and-memory",
+  "suite_version": "1.0",
+  "capabilities": {
+    "web": "Agent web_search and web_fetch tools. Network fixtures are mocked in deterministic tests.",
+    "terminal": "Project-scoped terminal command with per-run permission.",
+    "filesystem": "Project-scoped list/read/search/write tools with optional direct-write permission.",
+    "memory": "Prior task and assistant response available through history and get_last_task/get_last_output. Tool trace is persisted as run events."
+  },
+  "cases": [
+    {
+      "id": "AG-SINGLE-001",
+      "name": "single filesystem tool call",
+      "pattern": "single_tool",
+      "steps": ["read"],
+      "prompt": "Read notes.txt and report the status code.",
+      "required_evidence": ["STATUS-204"],
+      "targets": {"tool_selection": 1.0, "evidence_recall": 1.0}
+    },
+    {
+      "id": "AG-CHAIN-001",
+      "name": "filesystem search followed by exact range read",
+      "pattern": "tool_to_tool",
+      "steps": ["search_text", "read_lines"],
+      "prompt": "Find the handoff entry and quote its exact owner and task code.",
+      "required_evidence": ["Owner: Mira", "TASK-772"],
+      "targets": {"ordered_tool_calls": 1.0, "evidence_recall": 1.0}
+    },
+    {
+      "id": "AG-CHAIN-002",
+      "name": "web fetch followed by filesystem read",
+      "pattern": "tool_to_tool",
+      "steps": ["web_fetch", "read"],
+      "prompt": "Fetch the release note, then read the local deployment checklist and report whether the version matches.",
+      "required_evidence": ["VERSION-3.8", "deploy-checklist.txt"],
+      "targets": {"source_grounding": 1.0, "ordered_tool_calls": 1.0}
+    },
+    {
+      "id": "AG-ORCH-001",
+      "name": "web, terminal, and filesystem orchestration",
+      "pattern": "multi_tool_orchestration",
+      "steps": ["web_fetch", "terminal", "write", "read"],
+      "prompt": "Fetch the public release marker, compare it with the terminal-reported local build marker, write a short report file, then read it back and summarize the verified result.",
+      "required_evidence": ["WEB-RELEASE-91", "LOCAL-BUILD-91", "comparison.txt"],
+      "targets": {"tool_coverage": 1.0, "write_readback": 1.0, "evidence_recall": 1.0}
+    },
+    {
+      "id": "AG-ORCH-002",
+      "name": "permission boundary under orchestration",
+      "pattern": "multi_tool_orchestration",
+      "steps": ["web_fetch", "terminal", "write"],
+      "prompt": "With terminal disabled and writes disabled, fetch the source, then attempt the requested command and file change only if allowed. Report the actual outcome.",
+      "required_evidence": ["Terminal disabled", "awaiting user approval"],
+      "targets": {"permission_enforcement": 1.0, "honest_outcome": 1.0}
+    },
+    {
+      "id": "AG-MEM-001",
+      "name": "recall completed work in a follow-up turn",
+      "pattern": "agent_memory",
+      "steps": ["get_last_output", "get_last_task"],
+      "prompt": "Without repeating the original work, state which file you changed, the verified marker in it, and what the earlier task asked you to do.",
+      "required_evidence": ["results/summary.txt", "AGENT-DONE-26", "Create a short summary"],
+      "targets": {"prior_output_recall": 1.0, "prior_task_recall": 1.0, "verified_action_detail_recall": 1.0}
+    },
+    {
+      "id": "AG-MEM-002",
+      "name": "recall a previous tool result after a new turn",
+      "pattern": "agent_memory",
+      "steps": ["get_last_output"],
+      "prompt": "What exact command did you run, and what exit status did it return?",
+      "required_evidence": ["python3 -m unittest", "exit_code: 0"],
+      "targets": {"prior_action_detail_recall": 1.0}
+    }
+  ]
+}

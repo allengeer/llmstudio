@@ -1,0 +1,32 @@
+{
+  "name": "llm-studio-context-projects",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "chat/civic-access",
+    "chat/museum-wayfinding",
+    "chat/garden-coop",
+    "chat/carepath-intake",
+    "chat/maker-library",
+    "code/seed-catalog",
+    "code/trailcart",
+    "code/clinic-scheduler",
+    "code/roster-board",
+    "code/kiosk-display",
+    "agent/pantry-planner",
+    "agent/solar-monitor",
+    "agent/event-checkin",
+    "agent/repair-cafe",
+    "agent/field-notes"
+  ],
+  "scripts": {
+    "build:all": "npm run build --workspaces --if-present",
+    "test:all": "npm run test --workspaces --if-present"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "6.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.6"
+  }
+}

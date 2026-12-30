@@ -1,0 +1,4 @@
+id,source,statement,confidence
+O-1,synthetic-review,Status distinction is unclear,reported
+O-2,synthetic-review,Next step is hard to locate,reported
+O-3,open-question,CSV schedule; budget; photo captions; and meeting notes.,unverified
