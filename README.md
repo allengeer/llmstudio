@@ -10,14 +10,15 @@ Chat with local AI models, edit code and run agents on your Mac.
 
 Open the signed `.pkg` from [Releases](https://github.com/allengeer/llmstudio/releases), or use [Homebrew](https://brew.sh/).
 
+Use the [shared Homebrew tap](https://github.com/allengeer/brews) on Apple Silicon with macOS 14 or later.
+
 ```sh
-brew tap allengeer/gpupipeline https://github.com/allengeer/gpupipeline-brew.git
-brew tap allengeer/llmstudio https://github.com/allengeer/llmstudio-brew.git
-brew trust --cask allengeer/gpupipeline/gpu-pipeline allengeer/llmstudio/llmstudio
-brew install --cask allengeer/llmstudio/llmstudio
+brew tap allengeer/brews https://github.com/allengeer/brews.git
+brew trust --cask allengeer/brews/gpu-pipeline allengeer/brews/llmstudio
+brew install --cask allengeer/brews/llmstudio
 ```
 
-Skip the trust command if your Homebrew version doesn’t support it. The [Studio cask](https://github.com/allengeer/llmstudio-brew) installs GPU Pipeline when needed. If you already installed Studio another way, keep using that installer.
+Skip the trust command if your Homebrew version doesn’t support it. If you already installed LLM Studio outside Homebrew, keep using the original installer. For a previous tap, see the [migration guide](https://github.com/allengeer/brews#moving-from-separate-taps). On a clean Mac, Homebrew installs GPU Pipeline before LLM Studio.
 
 ## Get started
 
