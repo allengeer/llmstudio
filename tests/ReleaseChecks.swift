@@ -27,7 +27,7 @@ import Foundation
         precondition(StudioRelease.latest(releases,for:preview)?.tag_name == "v1.0.0-beta")
         precondition(StudioRelease.latest([releases[1]],for:stable) == nil)
         precondition(StudioRelease.latest([releases[1]],for:preview)?.url.absoluteString ==
-            "https://github.com/allengeer/llmstudio/releases/tag/v0.7.0")
+            "https://github.com/cogforce/llmstudio/releases/tag/v0.7.0")
         print("Release checks passed.")
         if CommandLine.arguments.contains("--live") {
             let latest = try await StudioRelease.fetch(for:preview)
