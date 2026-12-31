@@ -4,17 +4,17 @@
 
 Chat with local AI models, edit code and run agents on your Mac.
 
-**[Download for Mac](https://github.com/allengeer/llmstudio/releases)** · Apple Silicon · macOS 14 or later
+**[Download for Mac](https://github.com/cogforce/llmstudio/releases)** · Apple Silicon · macOS 14 or later
 
 ## Install
 
-Open the signed `.pkg` from [Releases](https://github.com/allengeer/llmstudio/releases), or use [Homebrew](https://brew.sh/).
+Open the signed `.pkg` from [Releases](https://github.com/cogforce/llmstudio/releases), or use [Homebrew](https://brew.sh/).
 
 ```sh
-brew tap allengeer/gpupipeline https://github.com/allengeer/gpupipeline-brew.git
-brew tap allengeer/llmstudio https://github.com/allengeer/llmstudio-brew.git
-brew trust --cask allengeer/gpupipeline/gpu-pipeline allengeer/llmstudio/llmstudio
-brew install --cask allengeer/llmstudio/llmstudio
+brew tap cogforce/gpupipeline https://github.com/allengeer/gpupipeline-brew.git
+brew tap cogforce/llmstudio https://github.com/allengeer/llmstudio-brew.git
+brew trust --cask cogforce/gpupipeline/gpu-pipeline cogforce/llmstudio/llmstudio
+brew install --cask cogforce/llmstudio/llmstudio
 ```
 
 Skip the trust command if your Homebrew version doesn’t support it. The [Studio cask](https://github.com/allengeer/llmstudio-brew) installs GPU Pipeline when needed. If you already installed Studio another way, keep using that installer.
@@ -26,4 +26,4 @@ Skip the trust command if your Homebrew version doesn’t support it. The [Studi
 
 Try **Chat** to ask questions about a document, **Code** to review a file, or **Agent** to work through a task. Review permissions before letting an agent run commands or change files.
 
-[Setup and troubleshooting](docs/setup.md) · [Contributing](CONTRIBUTING.md) · [Open issues](https://github.com/allengeer/llmstudio/issues)
+[Setup and troubleshooting](docs/setup.md) · [Contributing](CONTRIBUTING.md) · [Open issues](https://github.com/cogforce/llmstudio/issues)

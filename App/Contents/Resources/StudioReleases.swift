@@ -33,7 +33,7 @@ struct StudioVersion: Comparable {
 struct StudioRelease: Decodable {
     let tag_name: String
     let draft, prerelease: Bool
-    static let page = URL(string:"https://github.com/allengeer/llmstudio/releases")!
+    static let page = URL(string:"https://github.com/cogforce/llmstudio/releases")!
     var url: URL { Self.page.appendingPathComponent("tag").appendingPathComponent(tag_name) }
 
     static func latest(_ releases: [Self], for installed: StudioVersion) -> Self? {
@@ -52,7 +52,7 @@ struct StudioRelease: Decodable {
         defer { session.finishTasksAndInvalidate() }
         var releases = [Self]()
         for page in 1...10 {
-            let url = URL(string:"https://api.github.com/repos/allengeer/llmstudio/releases?per_page=100&page=\(page)")!
+            let url = URL(string:"https://api.github.com/repos/cogforce/llmstudio/releases?per_page=100&page=\(page)")!
             var request = URLRequest(url:url,cachePolicy:.reloadIgnoringLocalCacheData,timeoutInterval:15)
             request.setValue("LLM-Studio",forHTTPHeaderField:"User-Agent")
             request.setValue("application/vnd.github+json",forHTTPHeaderField:"Accept")
