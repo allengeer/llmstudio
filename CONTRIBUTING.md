@@ -1,11 +1,11 @@
 # Contributing to LLM Studio
 
-Start with an [open issue](https://github.com/allengeer/llmstudio/issues). A reproducible bug report, a failing test or a correction to the setup guide is a useful contribution. For a large change, describe the proposed behavior in an issue first so others can flag related work.
+Start with an [open issue](https://github.com/cogforce/llmstudio/issues). A reproducible bug report, a failing test or a correction to the setup guide is a useful contribution. For a large change, describe the proposed behavior in an issue first so others can flag related work.
 
 ## Pick a task
 
-- [Validation](https://github.com/allengeer/llmstudio/labels/validation) issues need a test or evidence from a running Mac. Report what you tried, what you saw and what you could not verify.
-- [Design](https://github.com/allengeer/llmstudio/labels/design) issues need a decision about how a feature should behave. Include failure and recovery cases.
+- [Validation](https://github.com/cogforce/llmstudio/labels/validation) issues need a test or evidence from a running Mac. Report what you tried, what you saw and what you could not verify.
+- [Design](https://github.com/cogforce/llmstudio/labels/design) issues need a decision about how a feature should behave. Include failure and recovery cases.
 - P0 marks a safety or data integrity requirement for a specific feature. P1 covers foundations, P2 covers follow-on workflows and P3 covers later additions. Check linked dependencies before starting.
 
 ## Report a bug
@@ -19,7 +19,7 @@ Remove prompts, private source files, usernames, local paths and credentials fro
 Use an Apple Silicon Mac with full Xcode 26 or later selected, Git and Python 3.12+ on PATH. The example uses Homebrew to install Python. The engine uses the Python standard library. The React fixture projects have [separate optional setup](tests/fixtures/context_projects/README.md).
 
 ```sh
-git clone https://github.com/allengeer/llmstudio.git
+git clone https://github.com/cogforce/llmstudio.git
 cd llmstudio
 brew install python@3.12
 export PATH="$(brew --prefix python@3.12)/libexec/bin:$PATH"

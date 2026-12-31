@@ -4,21 +4,21 @@
 
 Chat with local AI models, edit code and run agents on your Mac.
 
-**[Download for Mac](https://github.com/allengeer/llmstudio/releases)** · Apple Silicon · macOS 14 or later
+**[Download for Mac](https://github.com/cogforce/llmstudio/releases)** · Apple Silicon · macOS 14 or later
 
 ## Install
 
-Open the signed `.pkg` from [Releases](https://github.com/allengeer/llmstudio/releases), or use [Homebrew](https://brew.sh/).
+Open the signed `.pkg` from [Releases](https://github.com/cogforce/llmstudio/releases), or use [Homebrew](https://brew.sh/).
 
-Use the [shared Homebrew tap](https://github.com/allengeer/brews) on Apple Silicon with macOS 14 or later.
+Use the [shared Homebrew tap](https://github.com/cogforce/brews) on Apple Silicon with macOS 14 or later.
 
 ```sh
-brew tap allengeer/brews https://github.com/allengeer/brews.git
-brew trust --cask allengeer/brews/gpu-pipeline allengeer/brews/llmstudio
-brew install --cask allengeer/brews/llmstudio
+brew tap cogforce/brews https://github.com/cogforce/brews.git
+brew trust --cask cogforce/brews/gpu-pipeline cogforce/brews/llmstudio
+brew install --cask cogforce/brews/llmstudio
 ```
 
-Skip the trust command if your Homebrew version doesn’t support it. If you already installed LLM Studio outside Homebrew, keep using the original installer. For a previous tap, see the [migration guide](https://github.com/allengeer/brews#moving-from-separate-taps). On a clean Mac, Homebrew installs GPU Pipeline before LLM Studio.
+Skip the trust command if your Homebrew version doesn’t support it. If you already installed LLM Studio outside Homebrew, keep using the original installer. For a previous tap, see the [migration guide](https://github.com/cogforce/brews#moving-from-separate-taps). On a clean Mac, Homebrew installs GPU Pipeline before LLM Studio.
 
 ### Manage the Homebrew installation
 
@@ -28,10 +28,10 @@ To upgrade, run
 
 ```sh
 brew update
-brew upgrade --cask allengeer/brews/llmstudio
+brew upgrade --cask cogforce/brews/llmstudio
 ```
 
-To uninstall, run `brew uninstall --cask allengeer/brews/llmstudio`. Keep the [shared tap](https://github.com/allengeer/brews) if you use its other casks. [View the cask definition](https://github.com/allengeer/brews/blob/main/Casks/llmstudio.rb).
+To uninstall, run `brew uninstall --cask cogforce/brews/llmstudio`. Keep the [shared tap](https://github.com/cogforce/brews) if you use its other casks. [View the cask definition](https://github.com/cogforce/brews/blob/main/Casks/llmstudio.rb).
 
 ## Get started
 
@@ -40,4 +40,4 @@ To uninstall, run `brew uninstall --cask allengeer/brews/llmstudio`. Keep the [s
 
 Try **Chat** to ask questions about a document, **Code** to review a file, or **Agent** to work through a task. Review permissions before letting an agent run commands or change files.
 
-[Setup and troubleshooting](docs/setup.md) · [Contributing](CONTRIBUTING.md) · [Open issues](https://github.com/allengeer/llmstudio/issues)
+[Setup and troubleshooting](docs/setup.md) · [Contributing](CONTRIBUTING.md) · [Open issues](https://github.com/cogforce/llmstudio/issues)
