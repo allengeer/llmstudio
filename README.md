@@ -4,7 +4,7 @@
 
 Chat with local AI models, edit code and run agents on your Mac.
 
-**[Download for Mac](https://github.com/allengeer/llmstudio/releases)** · Apple Silicon · macOS 14 or later
+**[Download for Mac](https://github.com/cogforce/llmstudio/releases)** · Apple Silicon · macOS 14 or later
 
 ## Get started
 
@@ -14,4 +14,4 @@ Chat with local AI models, edit code and run agents on your Mac.
 
 Try **Chat** to ask questions about a document, **Code** to review a file, or **Agent** to work through a task. Review permissions before letting an agent run commands or change files.
 
-[Setup and troubleshooting](docs/setup.md) · [Contributing](CONTRIBUTING.md) · [Open issues](https://github.com/allengeer/llmstudio/issues)
+[Setup and troubleshooting](docs/setup.md) · [Contributing](CONTRIBUTING.md) · [Open issues](https://github.com/cogforce/llmstudio/issues)

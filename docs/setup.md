@@ -1,12 +1,12 @@
 # Using LLM Studio
 
-Studio runs a Python engine on your Mac. You can use GGUF files with llama.cpp, compatible MLX models, a local OpenAI-compatible server or [GPU Pipeline](https://github.com/allengeer/gpupipeline). GPU Pipeline coordinates access to the GPU across apps.
+Studio runs a Python engine on your Mac. You can use GGUF files with llama.cpp, compatible MLX models, a local OpenAI-compatible server or [GPU Pipeline](https://github.com/cogforce/gpupipeline). GPU Pipeline coordinates access to the GPU across apps.
 
 ## Install on Apple Silicon
 
 Use macOS 14 or later and a signed-in desktop session with administrator access for Installer. Apple Intelligence features need a supported Mac with Apple Intelligence enabled and the on-device model available on macOS 26 or later. Basic local inference works independently.
 
-1. Download the arm64 PKG and matching SHA-256 file from [Releases](https://github.com/allengeer/llmstudio/releases). In their folder run `shasum -a 256 -c *.pkg.sha256` and check for OK. Use the Developer ID signed and notarized installer from Releases. Check its signature with `pkgutil --check-signature <package-path>`. CI build artifacts are unsigned test builds.
+1. Download the arm64 PKG and matching SHA-256 file from [Releases](https://github.com/cogforce/llmstudio/releases). In their folder run `shasum -a 256 -c *.pkg.sha256` and check for OK. Use the Developer ID signed and notarized installer from Releases. Check its signature with `pkgutil --check-signature <package-path>`. CI build artifacts are unsigned test builds.
 2. Quit Studio before upgrading. Open the PKG to install **LLM Coding Studio** and **LLM Studio Setup** in Applications. Studio has its own Python. The graphical guide opens after installation, or you can launch it from Applications. Quit Studio before applying settings to avoid competing writes.
 3. Review the walkthrough and Metal and RAM checks. Choose a GGUF for Agent, Code and Q&A, or keep existing models. Setup suggests the largest catalog weights within the smaller of Metal's recommended working set and physical RAM minus 4 GiB, less a further 1.5 GiB for runtime overhead. This estimates one model at a time. It cannot guarantee context capacity or tool reliability. The recommendations favor general instruction models for Q&A and code specialists for programming. Larger Macs also get a coding agent option. Review each linked model card and license.
 4. Pick the **model folder**. Use the read test to check the actual volume. It writes, syncs and reads a temporary 128 MiB file with macOS caching disabled, then removes it. Setup shows free space and estimated time to read the largest weight file. Below 300 MB/s or above 15 seconds, explicitly accept slower switching or try a faster disk. The estimate excludes runtime startup. Leave room for other apps and future downloads.
@@ -22,7 +22,7 @@ When selected, setup writes a private JSON file to `~/Library/Application Suppor
 
 ## About and updates
 
-Choose **About LLM Studio** from the application menu or Studio’s menu bar icon to see the installed version and build. **Check for Updates…** contacts the public [GitHub releases](https://github.com/allengeer/llmstudio/releases) API only on request. No project or conversation data is sent. Stable builds check stable releases. Builds with a version suffix such as `-dev` also check previews. Studio compares version tags, skips drafts and ignores build metadata. Publish a new version tag for each update.
+Choose **About LLM Studio** from the application menu or Studio’s menu bar icon to see the installed version and build. **Check for Updates…** contacts the public [GitHub releases](https://github.com/cogforce/llmstudio/releases) API only on request. No project or conversation data is sent. Stable builds check stable releases. Builds with a version suffix such as `-dev` also check previews. Studio compares version tags, skips drafts and ignores build metadata. Publish a new version tag for each update.
 
 When an update is available, **View Release** opens the release page in your browser. Review the notes and download the installer there. Studio never automatically replaces the app. Offline errors, rate limits and an empty channel are reported separately from an up-to-date result.
 
